@@ -57,7 +57,7 @@ SAVED_BENCHMARK = ROOT/"data_pipeline/output/paper2/calibration/simulator/hjb_be
 POLICIES = ("hjb", "fixed", "skew", "none")
 # Stress test (opt-in): STRESS_V3=1 adds the RL v3 agent to the arm runs only (not the L0 anchor).
 EXTRA_POLICIES = ("v3",) if os.environ.get("STRESS_V3") == "1" else ()
-V3_MODEL = ROOT/"rl_agent"/"v3"/"models"/"ppo_v3.zip"
+V3_MODEL = Path(os.environ.get("STRESS_V3_MODEL", ROOT/"rl_agent"/"v3"/"models"/"ppo_v3.zip"))
 REPLICATES = 20
 ANCHOR_TOLERANCE = 1e-9
 TIER2_NOT_IMPLEMENTED = {
